@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pesan Rahasia dari Dzamar Khusus Untuk Sophie 💌</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Quicksand (Modern & Cute) & Caveat / Pacifico (Handwriting) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                        hand: ['Caveat', 'cursive'],
+                        script: ['Pacifico', 'cursive'],
+                    },
+                    colors: {
+                        pastelPink: '#FFE4E6',
+                        pastelPeach: '#FFEDD5',
+                        pastelLavender: '#F3E8FF',
+                        rosePrimary: '#FB7185',
+                        roseDark: '#E11D48',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'heartbeat': 'heartbeat 1s ease-in-out infinite',
+                        'heartbeat-fast': 'heartbeat 0.35s ease-in-out infinite',
+                        'wiggle': 'wiggle 0.5s ease-in-out infinite',
+                        'pop': 'pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-15px) rotate(5deg)' },
+                        },
+                        heartbeat: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '25%': { transform: 'scale(1.15)' },
+                            '40%': { transform: 'scale(1)' },
+                            '60%': { transform: 'scale(1.2)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        },
+                        pop: {
+                            '0%': { transform: 'scale(0.8)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #FFF1F2 0%, #FFF7ED 50%, #FAF5FF 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Latar Belakang Partikel Mengambang */
+        .bg-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.45;
+            animation: riseUp linear infinite;
+        }
+
+        @keyframes riseUp {
+            0% {
+                transform: translateY(105vh) scale(0.6) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.5;
+            }
+            80% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.1) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 20px 40px -15px rgba(244, 63, 94, 0.15), 0 0 20px rgba(255, 255, 255, 0.6);
+        }
+
+        /* Step Transitions */
+        .step-container {
+            display: none;
+            animation: stepFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .step-container.active {
+            display: block;
+        }
+
+        @keyframes stepFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Gaya Tiket Kencan */
+        .ticket-stub {
+            background-image: radial-gradient(circle at 0 50%, transparent 12px, #fff 13px), 
+                              radial-gradient(circle at 100% 50%, transparent 12px, #fff 13px);
+            background-position: 0 0, 100% 0;
+            background-size: 51% 100%;
+            background-repeat: no-repeat;
+        }
+
+        /* Custom Scrollbar untuk Surat */
+        .letter-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .letter-scroll::-webkit-scrollbar-track {
+            background: #ffe4e6;
+            border-radius: 10px;
+        }
+        .letter-scroll::-webkit-scrollbar-thumb {
+            background: #fb7185;
+            border-radius: 10px;
+        }
+
+        /* Floating Mini Heart di Mini Game */
+        .mini-heart-target {
+            position: absolute;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.1s;
+            animation: popInOut 1.8s ease-in-out forwards;
+        }
+        @keyframes popInOut {
+            0% { transform: scale(0); opacity: 0; }
+            20% { transform: scale(1.2); opacity: 1; }
+            80% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        /* Animasi Equalizer Pemutar Musik */
+        .eq-bar {
+            width: 3px;
+            background-color: #f43f5e;
+            border-radius: 9999px;
+            transition: height 0.2s ease;
+        }
+        .eq-playing .eq-bar:nth-child(1) { animation: eqBounce 0.6s ease-in-out infinite alternate; }
+        .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.45s ease-in-out 0.15s infinite alternate; }
+        .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.7s ease-in-out 0.3s infinite alternate; }
+        .eq-playing .eq-bar:nth-child(4) { animation: eqBounce 0.5s ease-in-out 0.1s infinite alternate; }
+
+        @keyframes eqBounce {
+            0% { height: 4px; }
+            100% { height: 14px; }
+        }
+    </style>
+</head>
+<body class="text-slate-700 font-sans flex flex-col justify-between relative selection:bg-rose-200 selection:text-rose-900">
+
+    <!-- Container Partikel Latar Belakang -->
+    <div id="particles-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Pemutar YouTube Latar Belakang Tersembunyi -->
+    <div class="fixed -top-96 -left-96 w-1 h-1 opacity-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div id="yt-music-player"></div>
+    </div>
+
+    <!-- Header & Progress Bar -->
+    <header class="relative z-20 w-full max-w-md mx-auto px-4 pt-4 pb-2">
+        <div class="flex items-center justify-between mb-2">
+            <!-- Indikator Tahap -->
+            <div class="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-sm border border-rose-100">
+                <span class="text-rose-500 animate-pulse">💖</span>
+                <span id="step-label" class="text-xs font-bold text-rose-600 tracking-wide">Tahap 1 dari 8 • Verifikasi</span>
+            </div>
+
+            <!-- Kontrol Kanan: Pengaturan Nama & Suara -->
+            <div class="flex items-center gap-2">
+                <button onclick="openSettingsModal()" title="Atur Nama Pengirim & Penerima" class="p-2 bg-white/80 hover:bg-white text-slate-600 hover:text-rose-500 rounded-full shadow-sm border border-rose-100 transition active:scale-90">
+                    <i data-lucide="settings-2" class="w-4 h-4"></i>
+                </button>
+                <button id="sound-toggle-btn" onclick="toggleSound()" title="Efek Suara Klik" class="p-2 bg-white/80 hover:bg-white text-rose-500 rounded-full shadow-sm border border-rose-100 transition active:scale-90">
+                    <i id="sound-icon" data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Widget Pemutar Musik Mengambang (Thank God I Found You - Daryl Ong) -->
+        <div class="mb-2.5 flex items-center justify-between bg-white/85 backdrop-blur-md px-3.5 py-2 rounded-2xl shadow-sm border border-rose-100/90">
+            <div class="flex items-center gap-2.5 overflow-hidden">
+                <!-- Ikon Equalizer -->
+                <div id="music-equalizer" class="flex items-end justify-center gap-0.5 h-4 w-5 shrink-0">
+                    <span class="eq-bar h-1.5"></span>
+                    <span class="eq-bar h-2.5"></span>
+                    <span class="eq-bar h-1.5"></span>
+                    <span class="eq-bar h-2"></span>
+                </div>
+                <div class="truncate">
+                    <p class="text-[11px] font-bold text-slate-700 truncate">
+                        🎵 Thank God I Found You — <span class="text-rose-500">Daryl Ong</span>
+                    </p>
+                    <p id="music-status-text" class="text-[10px] text-slate-400 font-medium truncate">
+                        Ketuk tombol mulai untuk memutar lagu...
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tombol Kontrol Lagu (Play/Pause & Mute/Unmute) -->
+            <div class="flex items-center gap-1.5 shrink-0 ml-2">
+                <button id="music-play-btn" onclick="toggleBackgroundMusic()" title="Putar / Jeda Lagu" class="p-1.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white shadow-xs transition active:scale-90">
+                    <i id="music-play-icon" data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+                </button>
+                <button id="music-mute-btn" onclick="toggleMusicMute()" title="Bisukan / Nyalakan Musik" class="p-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-500 transition active:scale-90">
+                    <i id="music-mute-icon" data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bar Progres Lucu -->
+        <div class="w-full h-3 bg-white/70 rounded-full p-0.5 shadow-inner border border-rose-100 overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-rose-400 via-pink-500 to-orange-400 rounded-full transition-all duration-500 ease-out" style="width: 12.5%"></div>
+        </div>
+    </header>
+
+    <!-- Konten Utama (Kartu Multi-Step) -->
+    <main class="relative z-10 flex-grow flex items-center justify-center px-4 py-4 w-full max-w-md mx-auto">
+        <div class="glass-card w-full rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+
+            <!-- ========================================== -->
+            <!-- STEP 1: HALAMAN PEMBUKA & VERIFIKASI       -->
+            <!-- ========================================== -->
+            <section id="step-1" class="step-container active text-center">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-tr from-rose-100 to-amber-100 mb-4 shadow-md animate-float">
+                    <span class="text-4xl">🔐</span>
+                </div>
+
+                <span class="inline-block px-3 py-1 bg-rose-100 text-rose-600 text-xs font-bold rounded-full mb-2 uppercase tracking-wider">
+                    ⚠️ Peringatan Keamanan Hati
+                </span>
+
+                <h1 class="text-2xl sm:text-3xl font-bold text-slate-800 leading-tight mb-2">
+                    Halo <span class="target-name text-rose-500">Sophie</span>! 👋
+                </h1>
+                <p class="text-sm sm:text-base text-slate-600 mb-5">
+                    Halaman rahasia dari <span class="sender-name font-bold text-rose-500">Dzamar</span> ini khusus dibuat untuk <span class="font-bold text-rose-500">Sophie</span>, orang paling manis & menggemaskan sedunia.
+                </p>
+
+                <!-- Form Input Nama Opsional -->
+                <div class="bg-rose-50/80 border border-rose-200/80 rounded-2xl p-4 mb-6 text-left">
+                    <label for="input-target-name" class="block text-xs font-bold text-rose-700 mb-1.5 flex items-center gap-1">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Nama Panggilan Kamu:
+                    </label>
+                    <input type="text" id="input-target-name" value="Sophie" placeholder="Contoh: Sophie, Cantik..." 
+                           class="w-full px-4 py-2.5 rounded-xl bg-white border border-rose-200 focus:outline-none focus:ring-2 focus:ring-rose-400 text-slate-700 font-semibold text-sm transition"
+                           oninput="updateNamesFromInput()">
+                    <p class="text-[11px] text-slate-400 mt-1.5">
+                        *Udah otomatis terisi nama kamu ya, Sophie! Boleh diganti panggilan sayang kalau mau 😋
+                    </p>
+                </div>
+
+                <button onclick="startJourney()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold text-base shadow-lg shadow-rose-300/50 transform transition hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2">
+                    <span>Buka Pesan dari Dzamar</span>
+                    <i data-lucide="key-round" class="w-5 h-5"></i>
+                </button>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- STEP 2: MINI QUIZ KECOCOKAN LUCU           -->
+            <!-- ========================================== -->
+            <section id="step-2" class="step-container text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-purple-100 text-3xl mb-3 shadow-sm">
+                    🕵️‍♀️
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mb-1">
+                    Tes Kecocokan Dulu, <span class="target-name text-rose-500">Sophie</span>!
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 mb-5">
+                    Sistem <span class="sender-name font-semibold text-rose-500">Dzamar</span> perlu memastikan kamu beneran Sophie yang dimaksud. Jawab jujur ya!
+                </p>
+
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-100 rounded-2xl p-4 mb-4 text-left">
+                    <p class="font-bold text-slate-700 text-sm sm:text-base mb-3">
+                        "Misalnya <span class="target-name text-rose-600">Sophie</span> sama <span class="sender-name text-rose-600">Dzamar</span> lagi jalan bareng, terus tiba-tiba turun hujan deras. Enaknya kita ngapain?"
+                    </p>
+
+                    <div id="quiz-options" class="space-y-2.5">
+                        <button onclick="selectQuizOption(0)" class="quiz-btn w-full text-left p-3 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-300 text-xs sm:text-sm font-semibold text-slate-700 transition flex items-center gap-2.5 active:scale-98">
+                            <span class="text-lg">🍜</span>
+                            <span>Berteduh sambil makan mie rebus hangat & ngobrol ngalor-ngidul</span>
+                        </button>
+                        <button onclick="selectQuizOption(1)" class="quiz-btn w-full text-left p-3 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-300 text-xs sm:text-sm font-semibold text-slate-700 transition flex items-center gap-2.5 active:scale-98">
+                            <span class="text-lg">💃</span>
+                            <span>Hujan-hujanan ala film India sambil nyanyi-nyanyi</span>
+                        </button>
+                        <button onclick="selectQuizOption(2)" class="quiz-btn w-full text-left p-3 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-300 text-xs sm:text-sm font-semibold text-slate-700 transition flex items-center gap-2.5 active:scale-98">
+                            <span class="text-lg">🧥</span>
+                            <span>Pinjem jaket Dzamar biar anget terus ngeliatin Sophie senyum</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kotak Respon Lucu Quiz -->
+                <div id="quiz-feedback" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 mb-5 text-xs sm:text-sm text-emerald-800 font-medium animate-pop">
+                </div>
+
+                <button id="btn-step-2-next" onclick="nextStep(3)" disabled class="w-full py-3.5 px-6 rounded-2xl bg-slate-200 text-slate-400 font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 cursor-not-allowed">
+                    <span>Pilih Jawaban Dulu Ya 👆</span>
+                </button>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- STEP 3: FAKTA ILMIAH & DETAK JANTUNG       -->
+            <!-- ========================================== -->
+            <section id="step-3" class="step-container text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-amber-100 text-3xl mb-3 shadow-sm">
+                    📊
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mb-1">
+                    Hasil Riset Hati <span class="sender-name text-rose-500">Dzamar</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 mb-4">
+                    Berdasarkan survei internal yang tidak terbantahkan:
+                </p>
+
+                <!-- Kartu Statistik -->
+                <div class="space-y-3 mb-5 text-left">
+                    <div class="bg-white/90 p-3.5 rounded-2xl border border-rose-100 shadow-sm">
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span class="text-slate-700">Efek senyum <span class="target-name text-rose-500">Sophie</span> ke mood Dzamar</span>
+                            <span class="text-rose-500">100%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-rose-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-rose-500 rounded-full w-full"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/90 p-3.5 rounded-2xl border border-purple-100 shadow-sm">
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span class="text-slate-700">Isi kepala <span class="sender-name text-purple-600">Dzamar</span> tiap hari</span>
+                            <span class="text-purple-600">99.9% <span class="target-name">Sophie</span></span>
+                        </div>
+                        <div class="w-full h-2.5 bg-purple-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-purple-500 rounded-full w-[99%]"></div>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-1 italic">*0.1% sisanya mikirin besok kita mau makan apa 😋</p>
+                    </div>
+                </div>
+
+                <!-- Sensor Detak Jantung Interaktif -->
+                <div class="bg-gradient-to-r from-rose-50 to-orange-50 border border-rose-200 rounded-2xl p-4 mb-5">
+                    <div class="flex items-center justify-between">
+                        <div class="text-left">
+                            <p class="text-xs font-bold text-rose-600 uppercase tracking-wider">Monitor Detak Jantung</p>
+                            <p id="bpm-text" class="text-2xl font-extrabold text-slate-800 mt-0.5">78 <span class="text-xs font-semibold text-slate-500">BPM (Normal)</span></p>
+                            <p id="bpm-status" class="text-[11px] text-slate-500">Coba tap tombol hati di samping!</p>
+                        </div>
+                        <button id="heart-sensor-btn" onclick="triggerHeartbeat()" class="w-16 h-16 rounded-2xl bg-white shadow-md border border-rose-100 flex items-center justify-center text-3xl animate-heartbeat active:scale-90 transition cursor-pointer">
+                            💓
+                        </button>
+                    </div>
+                </div>
+
+                <button onclick="nextStep(4)" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-rose-300/40 transition active:scale-95 flex items-center justify-center gap-2">
+                    <span>Lanjut Bongkar Rahasia</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- STEP 4: KOTAK ALASAN ("KENAPA KAMU?")      -->
+            <!-- ========================================== -->
+            <section id="step-4" class="step-container text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-rose-100 text-3xl mb-3 shadow-sm">
+                    💌
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mb-1">
+                    Kenapa Harus <span class="target-name text-rose-500">Sophie</span>?
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 mb-4">
+                    Ketuk ke-4 amplop dari <span class="sender-name font-semibold text-rose-500">Dzamar</span> ini buat buka alasannya satu per satu!
+                </p>
+
+                <!-- Grid 4 Kartu Amplop -->
+                <div class="grid grid-cols-2 gap-3 mb-5">
+                    <div onclick="flipReasonCard(0)" id="reason-card-0" class="reason-card cursor-pointer bg-gradient-to-br from-rose-100 to-pink-100 hover:from-rose-200 hover:to-pink-200 border-2 border-white rounded-2xl p-4 min-h-[115px] flex flex-col items-center justify-center shadow-sm transition transform hover:-translate-y-1 active:scale-95">
+                        <span class="text-3xl mb-1">✉️</span>
+                        <span class="text-xs font-bold text-rose-700">Alasan #1</span>
+                        <span class="text-[10px] text-rose-500 mt-0.5">(Ketuk untuk buka)</span>
+                    </div>
+
+                    <div onclick="flipReasonCard(1)" id="reason-card-1" class="reason-card cursor-pointer bg-gradient-to-br from-amber-100 to-orange-100 hover:from-amber-200 hover:to-orange-200 border-2 border-white rounded-2xl p-4 min-h-[115px] flex flex-col items-center justify-center shadow-sm transition transform hover:-translate-y-1 active:scale-95">
+                        <span class="text-3xl mb-1">✉️</span>
+                        <span class="text-xs font-bold text-amber-800">Alasan #2</span>
+                        <span class="text-[10px] text-amber-600 mt-0.5">(Ketuk untuk buka)</span>
+                    </div>
+
+                    <div onclick="flipReasonCard(2)" id="reason-card-2" class="reason-card cursor-pointer bg-gradient-to-br from-purple-100 to-indigo-100 hover:from-purple-200 hover:to-indigo-200 border-2 border-white rounded-2xl p-4 min-h-[115px] flex flex-col items-center justify-center shadow-sm transition transform hover:-translate-y-1 active:scale-95">
+                        <span class="text-3xl mb-1">✉️</span>
+                        <span class="text-xs font-bold text-purple-800">Alasan #3</span>
+                        <span class="text-[10px] text-purple-600 mt-0.5">(Ketuk untuk buka)</span>
+                    </div>
+
+                    <div onclick="flipReasonCard(3)" id="reason-card-3" class="reason-card cursor-pointer bg-gradient-to-br from-emerald-100 to-teal-100 hover:from-emerald-200 hover:to-teal-200 border-2 border-white rounded-2xl p-4 min-h-[115px] flex flex-col items-center justify-center shadow-sm transition transform hover:-translate-y-1 active:scale-95">
+                        <span class="text-3xl mb-1">✉️</span>
+                        <span class="text-xs font-bold text-emerald-800">Alasan #4</span>
+                        <span class="text-[10px] text-emerald-600 mt-0.5">(Ketuk untuk buka)</span>
+                    </div>
+                </div>
+
+                <button id="btn-step-4-next" onclick="nextStep(5)" disabled class="w-full py-3.5 px-6 rounded-2xl bg-slate-200 text-slate-400 font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 cursor-not-allowed">
+                    <span id="reason-counter-text">Buka Semua Amplop (0/4)</span>
+                </button>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- STEP 5: MINI-GAME ISI BAR ENERGI CINTA     -->
+            <!-- ========================================== -->
+            <section id="step-5" class="step-container text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-pink-100 text-3xl mb-2 shadow-sm">
+                    ⚡
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mb-1">
+                    Isi Daya Surat <span class="sender-name text-rose-500">Dzamar</span>!
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 mb-4">
+                    Surat pengakuan untuk <span class="target-name font-bold text-rose-500">Sophie</span> masih terkunci nih. Tap-tap tombol atau tangkap hati yang muncul sampai <span class="font-bold text-rose-500">100%</span>!
+                </p>
+
+                <!-- Area Tangkap Hati Interaktif -->
+                <div id="love-game-arena" class="relative w-full h-40 bg-gradient-to-b from-rose-50 to-pink-100/70 rounded-2xl border-2 border-dashed border-rose-300 mb-4 overflow-hidden flex flex-col items-center justify-center p-4">
+                    <p id="arena-hint" class="text-xs font-semibold text-rose-400 pointer-events-none">
+                        Tap hati yang muncul atau pencet tombol di bawah! 👇
+                    </p>
+                </div>
+
+                <!-- Love Meter Bar -->
+                <div class="mb-5">
+                    <div class="flex justify-between text-xs font-bold text-rose-600 mb-1">
+                        <span>Energi Sayang</span>
+                        <span id="love-meter-percent">0%</span>
+                    </div>
+                    <div class="w-full h-4 bg-rose-100 rounded-full p-0.5 overflow-hidden border border-rose-200">
+                        <div id="love-meter-fill" class="h-full bg-gradient-to-r from-rose-400 via-pink-500 to-red-500 rounded-full transition-all duration-150" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <button id="charge-love-btn" onclick="chargeLoveMeter(12)" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-rose-500 to-orange-400 hover:from-rose-600 hover:to-orange-500 text-white font-extrabold text-base shadow-lg shadow-rose-300/50 active:scale-90 transition flex items-center justify-center gap-2 select-none">
+                    <span>💖 Kirim Energi Sayang! (Tap Cepat!)</span>
+                </button>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- STEP 6: SURAT PENGAKUAN (THE CONFESSION)   -->
+            <!-- ========================================== -->
+            <section id="step-6" class="step-container text-center">
+                <div class="flex items-center justify-center gap-2 mb-3">
+                    <span class="text-2xl">📝</span>
+                    <h2 class="font-script text-2xl sm:text-3xl text-rose-600">
+                        Untuk <span class="target-name">Sophie</span>...
+                    </h2>
+                </div>
+
+                <!-- Kertas Surat -->
+                <div class="bg-[#FFFDF9] border-2 border-rose-200/80 rounded-2xl p-5 mb-5 text-left shadow-inner relative">
+                    <!-- Hiasan Selotip Atas -->
+                    <div class="w-16 h-4 bg-rose-200/70 rounded-sm mx-auto -mt-7 mb-3 transform -rotate-2"></div>
+                    
+                    <div id="letter-content" class="letter-scroll max-h-60 overflow-y-auto pr-1 text-sm sm:text-base text-slate-700 leading-relaxed space-y-3 font-medium">
+                        <!-- Teks akan diketik otomatis via JS -->
+                    </div>
+                    <p class="text-right font-script text-lg text-rose-500 mt-3">
+                        — Dari <span class="sender-name">Dzamar</span> 💕
+                    </p>
+                </div>
+
+                <button id="btn-step-6-next" onclick="nextStep(7)" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-rose-300/40 transition active:scale-95 flex items-center justify-center gap-2">
+                    <span>Ada Satu Pertanyaan Penting...</span>
+                    <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
+                </button>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- STEP 7: PERTANYAAN UTAMA (TOMBOL KABUR)    -->
+            <!-- ========================================== -->
+            <section id="step-7" class="step-container text-center">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-rose-100 text-4xl mb-3 shadow-md animate-bounce">
+                    🥺👉👈
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 leading-snug mb-2">
+                    <span class="target-name text-rose-500">Sophie</span>, mau gak jadi pacarnya <span class="sender-name text-rose-500">Dzamar</span>?
+                </h2>
+                
+                <p id="runaway-tease-text" class="text-xs sm:text-sm font-semibold text-rose-500 min-h-[24px] mb-6 transition-all">
+                    Jawab pakai hati Sophie yang paling tulus ya... 💕
+                </p>
+
+                <!-- Arena Tombol Mau vs Gak Dulu -->
+                <div id="decision-arena" class="relative min-h-[150px] flex flex-col sm:flex-row items-center justify-center gap-4 pt-2 pb-4">
+                    <!-- Tombol MAU (Makin membesar) -->
+                    <button id="btn-yes" onclick="acceptConfession()" class="z-20 py-4 px-8 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-rose-500 text-white font-extrabold text-base sm:text-lg shadow-xl shadow-rose-400/50 hover:shadow-rose-500/70 transition-all duration-300 transform hover:scale-105 active:scale-95 flex items-center gap-2">
+                        <span>MAU BANGET! ❤️</span>
+                    </button>
+
+                    <!-- Tombol GAK DULU (Kabur-kaburan) -->
+                    <button id="btn-no" onmouseover="dodgeNoButton()" onclick="dodgeNoButton()" ontouchstart="dodgeNoButton(event)" class="z-10 py-3 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-500 font-bold text-xs sm:text-sm border border-slate-200 transition-all duration-200">
+                        Gak dulu 🙈
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- STEP 8: SELEBRASI & TIKET KENCAN PERTAMA   -->
+            <!-- ========================================== -->
+            <section id="step-8" class="step-container text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-tr from-rose-400 to-amber-300 text-3xl mb-2 shadow-md animate-bounce">
+                    🥳
+                </div>
+
+                <h2 class="font-script text-3xl sm:text-4xl text-rose-600 mb-1">
+                    Yeay! Resmi Jadian!
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 mb-4">
+                    Makasih udah nerima <span class="sender-name font-bold text-rose-500">Dzamar</span>, <span class="target-name font-bold text-rose-500">Sophie</span>! Mulai hari ini status kita resmi naik level 💖
+                </p>
+
+                <!-- Kupon / Tiket Kencan Pertama Digital -->
+                <div class="ticket-stub border-2 border-dashed border-rose-300 rounded-2xl p-4 mb-4 shadow-md text-left relative bg-white">
+                    <div class="flex items-center justify-between border-b border-dashed border-rose-200 pb-2.5 mb-3">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-widest text-rose-400 block">VIP DATE PASS: <span class="sender-name">DZAMAR</span> & <span class="target-name">SOPHIE</span></span>
+                            <h3 class="font-extrabold text-slate-800 text-base">🎟️ Tiket Kencan Pertama</h3>
+                        </div>
+                        <span class="px-2.5 py-1 bg-rose-100 text-rose-600 text-[11px] font-bold rounded-lg">
+                            VIP PASS
+                        </span>
+                    </div>
+
+                    <p class="text-xs text-slate-500 mb-2.5 font-medium">
+                        Pilih hadiah kencan pertama kita (klik salah satu):
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-2 mb-3">
+                        <button onclick="selectDateIdea(this, '🍜 Makan Enak Sepuasnya')" class="date-opt-btn p-2.5 rounded-xl border border-rose-200 bg-rose-50/50 hover:bg-rose-100 text-xs font-bold text-slate-700 text-left transition flex items-center gap-1.5">
+                            <span>🍜</span> <span>Makan Enak</span>
+                        </button>
+                        <button onclick="selectDateIdea(this, '🎬 Nonton Bioskop Berdua')" class="date-opt-btn p-2.5 rounded-xl border border-rose-200 bg-rose-50/50 hover:bg-rose-100 text-xs font-bold text-slate-700 text-left transition flex items-center gap-1.5">
+                            <span>🎬</span> <span>Nonton Bioskop</span>
+                        </button>
+                        <button onclick="selectDateIdea(this, '🌅 Jalan Sore & Jajan')" class="date-opt-btn p-2.5 rounded-xl border border-rose-200 bg-rose-50/50 hover:bg-rose-100 text-xs font-bold text-slate-700 text-left transition flex items-center gap-1.5">
+                            <span>🌅</span> <span>Jalan Sore</span>
+                        </button>
+                        <button onclick="selectDateIdea(this, '✨ Bebas Request Apa Aja')" class="date-opt-btn p-2.5 rounded-xl border border-rose-200 bg-rose-50/50 hover:bg-rose-100 text-xs font-bold text-slate-700 text-left transition flex items-center gap-1.5">
+                            <span>✨</span> <span>Bebas Request</span>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+                        <span>Berlaku untuk: <strong class="target-name text-slate-600">Sophie</strong></span>
+                        <span id="ticket-date">Hari Ini & Selamanya</span>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Kirim Jawaban -->
+                <div class="space-y-2.5">
+                    <button onclick="sendToWhatsApp()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 text-white font-bold text-sm shadow-lg shadow-emerald-200 transition active:scale-95 flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Kirim Jawaban Sophie ke WhatsApp Dzamar</span>
+                    </button>
+
+                    <button onclick="copyAnswerText()" class="w-full py-2.5 px-5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs border border-rose-200 transition active:scale-95 flex items-center justify-center gap-1.5">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>Salin Teks Jawaban</span>
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer Kecil -->
+    <footer class="relative z-10 text-center py-3 px-4">
+        <p class="text-[11px] text-slate-400 font-medium">
+            Dibuat dengan sepenuh ❤️ oleh <span class="sender-name font-bold text-rose-400">Dzamar</span> khusus buat <span class="target-name font-bold text-rose-400">Sophie</span>
+        </p>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- MODAL PENGATURAN KUSTOMISASI NAMA          -->
+    <!-- ========================================== -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl border border-rose-100 animate-pop">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2">
+                    <span>⚙️</span> Kustomisasi Nama
+                </h3>
+                <button onclick="closeSettingsModal()" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-400">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 mb-5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Nama Panggilan Dia (Cewek):</label>
+                    <input type="text" id="modal-target-name" value="Sophie" placeholder="Contoh: Sophie" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-400 text-sm font-semibold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Nama Panggilan Kamu (Pengirim):</label>
+                    <input type="text" id="modal-sender-name" value="Dzamar" placeholder="Contoh: Dzamar" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-400 text-sm font-semibold">
+                </div>
+            </div>
+
+            <button onclick="saveSettingsModal()" class="w-full py-3 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm shadow-md transition">
+                Simpan Perubahan ✨
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TOAST NOTIFIKASI (PENGGANTI ALERT)         -->
+    <!-- ========================================== -->
+    <div id="toast-box" class="fixed bottom-16 left-1/2 transform -translate-x-1/2 z-50 bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2">
+        <span id="toast-icon">💖</span>
+        <span id="toast-message">Pesan tersalin!</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // INISIALISASI STATE & DATA (DEFAULT: DZAMAR & SOPHIE)
+        // ==========================================
+        let currentStep = 1;
+        const totalSteps = 8;
+        let soundEnabled = true;
+        let targetName = "Sophie";
+        let senderName = "Dzamar";
+        
+        // State untuk Step 4 (Amplop Alasan)
+        const openedReasons = [false, false, false, false];
+        
+        // State untuk Step 5 (Mini Game Love Meter)
+        let loveCharge = 0;
+        let heartSpawnerInterval = null;
+
+        // State untuk Step 6 (Typewriter Surat)
+        let letterTyped = false;
+
+        // State untuk Step 7 (Tombol Kabur)
+        let noDodgeCount = 0;
+        let yesScale = 1;
+
+        // State untuk Step 8 (Tiket Kencan)
+        let selectedDateChoice = "✨ Bebas Request Apa Aja";
+
+        // State Pemutar Musik YouTube (Thank God I Found You - Daryl Ong)
+        let ytPlayer = null;
+        let isYtReady = false;
+        let isMusicPlaying = false;
+        let isMusicMuted = false;
+        let pendingAutoplay = false;
+        const primaryVideoId = "ncaS2S32ck4"; // Daryl Ong - Thank God I Found You
+        const fallbackVideoIds = ["D5TQZQBp2Aw", "VEyVmOXVd6w"];
+        let fallbackIndex = 0;
+
+        // Label Tiap Tahap
+        const stepLabels = [
+            "Tahap 1 dari 8 • Verifikasi",
+            "Tahap 2 dari 8 • Tes Kecocokan",
+            "Tahap 3 dari 8 • Riset Hati",
+            "Tahap 4 dari 8 • Alasan Rahasia",
+            "Tahap 5 dari 8 • Isi Energi Cinta",
+            "Tahap 6 dari 8 • Surat Untukmu",
+            "Tahap 7 dari 8 • Pertanyaan Utama",
+            "Tahap 8 dari 8 • Resmi Jadian! 🎉"
+        ];
+
+        // ==========================================
+        // YOUTUBE IFRAME PLAYER API (LAGU LATAR)
+        // ==========================================
+        (function loadYouTubeAPI() {
+            const tag = document.createElement('script');
+            tag.src = "https://www.youtube.com/iframe_api";
+            const firstScriptTag = document.getElementsByTagName('script')[0];
+            firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+        })();
+
+        function onYouTubeIframeAPIReady() {
+            ytPlayer = new YT.Player('yt-music-player', {
+                height: '120',
+                width: '120',
+                videoId: primaryVideoId,
+                playerVars: {
+                    autoplay: 0,
+                    controls: 0,
+                    loop: 1,
+                    playlist: primaryVideoId,
+                    playsinline: 1,
+                    rel: 0,
+                    modestbranding: 1
+                },
+                events: {
+                    onReady: onPlayerReady,
+                    onStateChange: onPlayerStateChange,
+                    onError: onPlayerError
+                }
+            });
+        }
+
+        function onPlayerReady(event) {
+            isYtReady = true;
+            ytPlayer.setVolume(65); // Volume seimbang agar efek klik tetap terdengar manis
+            if (pendingAutoplay) {
+                playBackgroundMusic();
+            }
+        }
+
+        function onPlayerStateChange(event) {
+            if (event.data === YT.PlayerState.PLAYING) {
+                isMusicPlaying = true;
+                updateMusicUI(true);
+            } else if (event.data === YT.PlayerState.PAUSED) {
+                isMusicPlaying = false;
+                updateMusicUI(false);
+            } else if (event.data === YT.PlayerState.ENDED) {
+                // Pastikan lagu terus berulang mulus dari Tahap 1 sampai 8
+                ytPlayer.seekTo(0);
+                ytPlayer.playVideo();
+            }
+        }
+
+        function onPlayerError(event) {
+            // Gunakan videoID cadangan Daryl Ong atau pencarian otomatis jika video utama dibatasi embed
+            if (fallbackIndex < fallbackVideoIds.length) {
+                const nextId = fallbackVideoIds[fallbackIndex++];
+                ytPlayer.loadVideoById({ videoId: nextId });
+            } else {
+                ytPlayer.loadPlaylist({
+                    listType: 'search',
+                    list: 'Daryl Ong Thank God I Found You'
+                });
+            }
+        }
+
+        function playBackgroundMusic() {
+            if (isYtReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+                ytPlayer.playVideo();
+                isMusicPlaying = true;
+                updateMusicUI(true);
+            } else {
+                pendingAutoplay = true;
+                document.getElementById('music-status-text').innerText = "Menyiapkan lagu romantis...";
+            }
+        }
+
+        function toggleBackgroundMusic() {
+            if (!isYtReady || !ytPlayer) {
+                pendingAutoplay = true;
+                showToast("Memuat pemutar lagu... 🎵");
+                return;
+            }
+            if (isMusicPlaying) {
+                ytPlayer.pauseVideo();
+                isMusicPlaying = false;
+                updateMusicUI(false);
+            } else {
+                ytPlayer.playVideo();
+                isMusicPlaying = true;
+                updateMusicUI(true);
+            }
+        }
+
+        function toggleMusicMute() {
+            if (!isYtReady || !ytPlayer) return;
+            if (isMusicMuted) {
+                ytPlayer.unMute();
+                isMusicMuted = false;
+                showToast("Musik latar dinyalakan 🎵");
+            } else {
+                ytPlayer.mute();
+                isMusicMuted = true;
+                showToast("Musik latar dibisukan 🔇");
+            }
+            const muteIcon = document.getElementById('music-mute-icon');
+            muteIcon.setAttribute('data-lucide', isMusicMuted ? 'volume-x' : 'volume-2');
+            lucide.createIcons();
+        }
+
+        function updateMusicUI(playing) {
+            const eq = document.getElementById('music-equalizer');
+            const statusText = document.getElementById('music-status-text');
+            const playIcon = document.getElementById('music-play-icon');
+
+            if (playing) {
+                eq.classList.add('eq-playing');
+                statusText.innerText = "Sedang diputar untuk Sophie 💕";
+                playIcon.setAttribute('data-lucide', 'pause');
+            } else {
+                eq.classList.remove('eq-playing');
+                statusText.innerText = "Lagu dijeda • Ketuk play untuk lanjut";
+                playIcon.setAttribute('data-lucide', 'play');
+            }
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // WEB AUDIO API (EFEK SUARA TANPA MP3)
+        // ==========================================
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioCtx();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playPopSound(freq = 520, type = 'sine', duration = 0.12) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.4, audioCtx.currentTime + duration);
+                
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playDodgeSound() {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(180, audioCtx.currentTime + 0.15);
+                
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.15);
+            } catch (e) {}
+        }
+
+        function playVictoryMelody() {
+            if (!soundEnabled) return;
+            const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50]; // C5 E5 G5 C6 G5 C6
+            notes.forEach((freq, idx) => {
+                setTimeout(() => {
+                    playPopSound(freq, 'sine', 0.22);
+                }, idx * 130);
+            });
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            icon.setAttribute('data-lucide', soundEnabled ? 'volume-2' : 'volume-x');
+            lucide.createIcons();
+            showToast(soundEnabled ? "Efek suara dinyalakan 🔊" : "Efek suara dimatikan 🔇");
+        }
+
+        // ==========================================
+        // PARTIKEL LATAR BELAKANG & ICON INIT
+        // ==========================================
+        window.onload = function() {
+            lucide.createIcons();
+            createFloatingParticles();
+            
+            // Cek URL Parameter sebagai cadangan (default tetap Sophie & Dzamar)
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('to')) {
+                targetName = urlParams.get('to');
+            }
+            if (urlParams.get('from')) {
+                senderName = urlParams.get('from');
+            }
+            document.getElementById('input-target-name').value = targetName;
+            applyNamesToDOM();
+
+            // Set tanggal hari ini di tiket
+            const today = new Date();
+            const options = { day: 'numeric', month: 'short', year: 'numeric' };
+            document.getElementById('ticket-date').innerText = today.toLocaleDateString('id-ID', options);
+        };
+
+        function createFloatingParticles() {
+            const container = document.getElementById('particles-container');
+            const emojis = ['💖', '🌸', '✨', '💕', '🌷', '💌', '🦋'];
+            
+            for (let i = 0; i < 18; i++) {
+                const el = document.createElement('div');
+                el.className = 'bg-particle text-xl sm:text-2xl';
+                el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDuration = (Math.random() * 8 + 7) + 's';
+                el.style.animationDelay = (Math.random() * 6) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        // ==========================================
+        // MANAJEMEN NAMA & MODAL PENGATURAN
+        // ==========================================
+        function updateNamesFromInput() {
+            const val = document.getElementById('input-target-name').value.trim();
+            targetName = val ? val : "Sophie";
+            applyNamesToDOM();
+        }
+
+        function applyNamesToDOM() {
+            document.querySelectorAll('.target-name').forEach(el => {
+                el.innerText = targetName;
+            });
+            document.querySelectorAll('.sender-name').forEach(el => {
+                el.innerText = senderName;
+            });
+        }
+
+        function openSettingsModal() {
+            playPopSound(600);
+            document.getElementById('modal-target-name').value = targetName;
+            document.getElementById('modal-sender-name').value = senderName;
+            const modal = document.getElementById('settings-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveSettingsModal() {
+            const tVal = document.getElementById('modal-target-name').value.trim();
+            const sVal = document.getElementById('modal-sender-name').value.trim();
+            targetName = tVal ? tVal : "Sophie";
+            senderName = sVal ? sVal : "Dzamar";
+            document.getElementById('input-target-name').value = targetName;
+            applyNamesToDOM();
+            closeSettingsModal();
+            playPopSound(750);
+            showToast("Nama berhasil diperbarui! ✨");
+        }
+
+        // ==========================================
+        // NAVIGASI ANTAR STEP
+        // ==========================================
+        function startJourney() {
+            updateNamesFromInput();
+            playPopSound(650);
+            playBackgroundMusic(); // Otomatis putar "Thank God I Found You - Daryl Ong" saat interaksi pertama
+            nextStep(2);
+        }
+
+        function nextStep(stepNumber) {
+            playPopSound(580);
+            
+            // Sembunyikan step lama
+            document.querySelectorAll('.step-container').forEach(sec => {
+                sec.classList.remove('active');
+            });
+
+            // Tampilkan step baru
+            const targetSec = document.getElementById(`step-${stepNumber}`);
+            if (targetSec) {
+                targetSec.classList.add('active');
+            }
+
+            currentStep = stepNumber;
+
+            // Update Progress Bar & Label
+            const percent = (currentStep / totalSteps) * 100;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+            document.getElementById('step-label').innerText = stepLabels[currentStep - 1];
+
+            // Trigger logika khusus per step
+            if (currentStep === 5) {
+                startHeartSpawner();
+            } else {
+                stopHeartSpawner();
+            }
+
+            if (currentStep === 6 && !letterTyped) {
+                typeConfessionLetter();
+            }
+        }
+
+        // ==========================================
+        // LOGIKA STEP 2: MINI QUIZ KECOCOKAN
+        // ==========================================
+        function selectQuizOption(index) {
+            playPopSound(660);
+            const feedbacks = [
+                `Wah bener banget! Makan mie rebus sambil ngeliatin ${targetName} tuh nikmat dunia nomor satu 🍜❤️`,
+                `Asik! ${senderName} siap jadi partner joget hujan-hujanan asal pulangnya jangan masuk angin ya 💃☔`,
+                `Tuh kan bener! ${targetName} emang paling pinter bikin salting. Jaket ${senderName} selalu siap buat kamu 🧥💕`
+            ];
+
+            // Highlight tombol terpilih
+            document.querySelectorAll('.quiz-btn').forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.classList.add('bg-rose-100', 'border-rose-400', 'ring-2', 'ring-rose-300');
+                } else {
+                    btn.classList.remove('bg-rose-100', 'border-rose-400', 'ring-2', 'ring-rose-300');
+                }
+            });
+
+            const feedbackEl = document.getElementById('quiz-feedback');
+            feedbackEl.innerText = feedbacks[index];
+            feedbackEl.classList.remove('hidden');
+
+            // Aktifkan tombol lanjut
+            const nextBtn = document.getElementById('btn-step-2-next');
+            nextBtn.disabled = false;
+            nextBtn.className = "w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-rose-300/40 transition active:scale-95 flex items-center justify-center gap-2 cursor-pointer";
+            nextBtn.innerHTML = `<span>Kecocokan 100%! Lanjut</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>`;
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // LOGIKA STEP 3: SENSOR DETAK JANTUNG
+        // ==========================================
+        function triggerHeartbeat() {
+            playPopSound(820, 'sine', 0.08);
+            setTimeout(() => playPopSound(900, 'sine', 0.1), 100);
+
+            const bpmText = document.getElementById('bpm-text');
+            const bpmStatus = document.getElementById('bpm-status');
+            const btn = document.getElementById('heart-sensor-btn');
+
+            const randomBpm = Math.floor(Math.random() * 25) + 135; // 135 - 159 BPM
+            bpmText.innerHTML = `${randomBpm} <span class="text-xs font-bold text-rose-500">BPM (Dag-Dig-Dug!)</span>`;
+            bpmStatus.innerText = `Efek samping tiap kali liat notif dari ${targetName}! 💓`;
+            
+            btn.classList.remove('animate-heartbeat');
+            btn.classList.add('animate-heartbeat-fast');
+        }
+
+        // ==========================================
+        // LOGIKA STEP 4: 4 AMPLOP ALASAN
+        // ==========================================
+        function flipReasonCard(index) {
+            if (openedReasons[index]) {
+                playPopSound(500);
+                return;
+            }
+
+            openedReasons[index] = true;
+            playPopSound(720);
+
+            const reasonsData = [
+                { icon: "😊", title: "Senyummu Candu", desc: `Capek seharian langsung ilang tiap liat ${targetName} ketawa.` },
+                { icon: "💬", title: "Nyambung Terus", desc: `Ngobrol sama ${targetName} gak pernah ngebosenin, topik random aja seru!` },
+                { icon: "🌟", title: "Apa Adanya", desc: `Sikap ${targetName} yang tulus & gemesin bikin ${senderName} nyaman banget.` },
+                { icon: "🏡", title: "Rasa Pulang", desc: `Di dekat ${targetName}, rasanya kayak nemu tempat pulang paling tenang.` }
+            ];
+
+            const card = document.getElementById(`reason-card-${index}`);
+            const item = reasonsData[index];
+            
+            card.className = "reason-card bg-white border-2 border-rose-300 rounded-2xl p-3 min-h-[115px] flex flex-col items-center justify-center shadow-md animate-pop";
+            card.innerHTML = `
+                <span class="text-2xl mb-1">${item.icon}</span>
+                <span class="text-xs font-extrabold text-rose-600 mb-0.5">${item.title}</span>
+                <p class="text-[11px] text-slate-600 leading-tight">${item.desc}</p>
+            `;
+
+            const openedCount = openedReasons.filter(Boolean).length;
+            const nextBtn = document.getElementById('btn-step-4-next');
+            const counterText = document.getElementById('reason-counter-text');
+
+            if (openedCount < 4) {
+                counterText.innerText = `Buka Semua Amplop (${openedCount}/4)`;
+            } else {
+                nextBtn.disabled = false;
+                nextBtn.className = "w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-rose-300/40 transition active:scale-95 flex items-center justify-center gap-2 cursor-pointer";
+                nextBtn.innerHTML = `<span>Semua Terbuka! Lanjut</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>`;
+                lucide.createIcons();
+            }
+        }
+
+        // ==========================================
+        // LOGIKA STEP 5: MINI-GAME ISI ENERGI CINTA
+        // ==========================================
+        function startHeartSpawner() {
+            if (heartSpawnerInterval) clearInterval(heartSpawnerInterval);
+            heartSpawnerInterval = setInterval(() => {
+                if (loveCharge >= 100) return;
+                spawnMiniHeart();
+            }, 650);
+        }
+
+        function stopHeartSpawner() {
+            if (heartSpawnerInterval) {
+                clearInterval(heartSpawnerInterval);
+                heartSpawnerInterval = null;
+            }
+        }
+
+        function spawnMiniHeart() {
+            const arena = document.getElementById('love-game-arena');
+            if (!arena) return;
+
+            const heart = document.createElement('div');
+            const icons = ['💖', '💕', '💗', '💓', '💘'];
+            heart.innerText = icons[Math.floor(Math.random() * icons.length)];
+            heart.className = 'mini-heart-target text-3xl';
+            
+            const maxX = arena.clientWidth - 45;
+            const maxY = arena.clientHeight - 45;
+            heart.style.left = Math.max(10, Math.floor(Math.random() * maxX)) + 'px';
+            heart.style.top = Math.max(10, Math.floor(Math.random() * maxY)) + 'px';
+
+            heart.onclick = function() {
+                playPopSound(880);
+                chargeLoveMeter(16);
+                heart.remove();
+            };
+
+            arena.appendChild(heart);
+            setTimeout(() => {
+                if (heart.parentNode) heart.remove();
+            }, 1750);
+        }
+
+        function chargeLoveMeter(amount) {
+            if (loveCharge >= 100) return;
+            playPopSound(600 + loveCharge * 3);
+            
+            loveCharge = Math.min(100, loveCharge + amount);
+            document.getElementById('love-meter-fill').style.width = `${loveCharge}%`;
+            document.getElementById('love-meter-percent').innerText = `${loveCharge}%`;
+
+            if (loveCharge >= 100) {
+                stopHeartSpawner();
+                document.getElementById('arena-hint').innerText = "🎉 ENERGI PENUH! Membuka surat...";
+                const btn = document.getElementById('charge-love-btn');
+                btn.innerHTML = `<span>✨ Surat Terbuka!</span>`;
+                btn.classList.add('from-emerald-500', 'to-teal-500');
+                
+                setTimeout(() => {
+                    nextStep(6);
+                }, 700);
+            }
+        }
+
+        // ==========================================
+        // LOGIKA STEP 6: SURAT PENGAKUAN (TYPEWRITER)
+        // ==========================================
+        function typeConfessionLetter() {
+            letterTyped = true;
+            const container = document.getElementById('letter-content');
+            container.innerHTML = "";
+
+            const paragraphs = [
+                `Hai ${targetName}, makasih ya udah mau ngeklik sampai sejauh ini...`,
+                `Sebenarnya, ${senderName} udah nyimpen perasaan ini cukup lama. Awalnya cuma seneng aja ngobrol dan bercanda bareng kamu, tapi lama-lama kok rasanya beda.`,
+                `Setiap hari rasanya selalu ada aja hal kecil tentang ${targetName} yang bikin ${senderName} senyum-senyum sendiri. Kamu bikin hari-hari biasa jadi jauh lebih berwarna.`,
+                `${senderName} gak mau cuma jadi temen chat atau sekadar orang yang kagum dari jauh aja. ${senderName} pengen selalu ada di samping kamu, nemenin cerita-cerita kamu ke depannya.`
+            ];
+
+            let pIndex = 0;
+            let charIndex = 0;
+            let currentP = document.createElement('p');
+            container.appendChild(currentP);
+
+            function typeNextChar() {
+                if (currentStep !== 6) {
+                    // Jika user keburu pindah step, tampilkan langsung
+                    container.innerHTML = paragraphs.map(p => `<p>${p}</p>`).join('');
+                    return;
+                }
+
+                if (pIndex < paragraphs.length) {
+                    const text = paragraphs[pIndex];
+                    if (charIndex < text.length) {
+                        currentP.textContent += text.charAt(charIndex);
+                        charIndex++;
+                        container.scrollTop = container.scrollHeight;
+                        setTimeout(typeNextChar, 22);
+                    } else {
+                        pIndex++;
+                        charIndex = 0;
+                        if (pIndex < paragraphs.length) {
+                            currentP = document.createElement('p');
+                            container.appendChild(currentP);
+                            setTimeout(typeNextChar, 250);
+                        }
+                    }
+                }
+            }
+
+            typeNextChar();
+        }
+
+        // ==========================================
+        // LOGIKA STEP 7: TOMBOL "GAK DULU" KABUR
+        // ==========================================
+        function dodgeNoButton(event) {
+            if (event) event.preventDefault();
+            playDodgeSound();
+
+            noDodgeCount++;
+            const btnNo = document.getElementById('btn-no');
+            const btnYes = document.getElementById('btn-yes');
+            const teaseText = document.getElementById('runaway-tease-text');
+            const arena = document.getElementById('decision-arena');
+
+            const teaseMessages = [
+                "Eits, gak kena! Coba lagi 😜",
+                "Tombol ini lagi error, pencet yang pink aja! 👉",
+                "Yakin mau nolak? Coba pikir lagi deh 🥺",
+                "Wlee, kejauhan tangannya!
